@@ -13,10 +13,12 @@ image::panel.png[Autopilot panel]
 * Test reports and issues: https://github.com/xanderburchartz/navico_autopilot_pi/issues[GitHub issues]
 * Installation: xref:opencpn-plugins:misc:plugin-install.adoc[Plugin Download, Install and Enable]
 
-The plugin is in OpenCPN's Alpha catalog. To see it, quit OpenCPN and add
+The plugin is in OpenCPN's Alpha catalog and is being added to the Beta
+catalog. To see it, quit OpenCPN and add
 `CatalogExpert=1` to the `[PlugIns]` section of `opencpn.conf` (on Android
 in `Android/data/org.opencpn.opencpn/files`). Then choose Options, Plugins,
-*Settings...*, set the catalog channel to *Alpha* and update the catalog.
+*Settings...*, set the catalog channel to *Beta* (or *Alpha*, as long as
+the plugin is not in Beta yet) and update the catalog.
 
 == What it does
 
@@ -63,6 +65,15 @@ Instead of an NMEA 2000 connection the plugin can also use:
   give the lists a few seconds to fill.
 
 image::preferences.png[Preferences]
+
+*Report a problem* opens a new issue on GitHub in the browser, filled in
+with the plugin and OpenCPN version, the system, the kind of connection
+and the plugin's last lines from the OpenCPN log. Left out: IP addresses,
+host names, e-mail addresses, tokens, the Signal K server, the chosen
+connection, and user names and folders. Names of routes, boats or devices
+can still be in it. Read it, add what happened, and submit it yourself:
+nothing is sent before that. A GitHub account is needed. When no browser
+opens, the link is copied to the clipboard.
 
 == Using it
 

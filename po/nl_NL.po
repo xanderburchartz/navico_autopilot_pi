@@ -349,6 +349,12 @@ msgstr "Geweigerd (%d)"
 msgid "Request access"
 msgstr "Toegang vragen"
 #
+msgid "Report a problem"
+msgstr "Probleem melden"
+#
+msgid "Link copied to clipboard"
+msgstr "Link gekopieerd naar klembord"
+#
 #, c-format
 msgid "Restore %s?"
 msgstr "%s terugzetten?"

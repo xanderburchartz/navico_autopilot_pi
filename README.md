@@ -17,13 +17,13 @@ AC12, AC42) directly over NMEA 2000:
 What changed in the latest version: [.github/release-notes.md](.github/release-notes.md),
 also shown with each test build on the [Releases](../../releases) page.
 
-Status: **alpha**. Tested so far:
+Status: **beta**. Tested so far:
 
 | Platform | OpenCPN | Tested against |
 |---|---|---|
 | macOS (arm64; x86_64 under Rosetta) | 5.14.2 | B&G NAC-3 on a boat, and a simulated gateway |
 | Linux flatpak, Raspberry Pi 5 (aarch64) | 5.14.0 | B&G NAC-3 on a boat |
-| Windows (32-bit build) | 5.14.2 | simulated gateway |
+| Windows (32-bit build) | 5.14.2 | simulated gateway; a tester on a boat |
 | Android (arm64, armhf) | | builds, not tested |
 
 On the NAC-3, Standby, Auto, Wind, No Drift and the course changes were
@@ -36,18 +36,19 @@ are welcome.
 There are two ways. Either way, enable the plugin afterwards and choose the
 NMEA 2000 connection in its preferences.
 
-**From the Alpha catalog.** The plugin is in OpenCPN's Alpha plugin catalog,
-not yet in the default (master) catalog. OpenCPN only lets you switch
-catalogs in expert mode:
+**From the Alpha or Beta catalog.** The plugin is in OpenCPN's Alpha plugin
+catalog and is being added to the Beta catalog, not yet to the default
+(master) catalog. OpenCPN only lets you switch catalogs in expert mode:
 
 1. Quit OpenCPN and add the line `CatalogExpert=1` to the `[PlugIns]`
    section of `opencpn.conf`.
 2. Start OpenCPN and choose Options, Plugins, **Settings...**. Set
-   "Catalog channel" to **Alpha** and press Done.
+   "Catalog channel" to **Beta** (or **Alpha**, as long as the plugin is
+   not in Beta yet) and press Done.
 3. Press **Update Plugin Catalog**. Navico Autopilot now appears in the
    plugin list; select it and press **Install...**.
 
-The Alpha catalog also offers alpha versions of other plugins. To go back,
+These catalogs also offer test versions of other plugins. To go back,
 set the channel to master and update the catalog again.
 
 **From a file.** Test builds are on the [Releases](../../releases) page.
@@ -56,6 +57,10 @@ OpenCPN choose Options, Plugins, **Import plugin...** and pick the file
 without unpacking it.
 
 Please report results, good or bad, with the "Test report" issue form.
+For a problem, "Report a problem" in the plugin settings opens an issue
+with the versions and the plugin's last log lines already filled in. Read
+it before you submit it: addresses, tokens and user names are left out, but
+names of routes, boats or devices can still be in it.
 Reports for Nav with an active route, AC12/AC42, NAC-1/2 and Android are
 especially useful.
 
@@ -302,7 +307,7 @@ metadata push only happen when the `CLOUDSMITH_API_KEY` secret is set. A tag
 and their catalog metadata (`.xml`, with the tarball URL pointing at that
 release); tags with a hyphen become a pre-release. Those `.xml` files go to
 the [OpenCPN/plugins](https://github.com/OpenCPN/plugins) repository by pull
-request, for example against `Alpha` (v0.1.1-alpha: OpenCPN/plugins#1487).
+request, against `Alpha` or `Beta` (v0.1.1-alpha: OpenCPN/plugins#1487).
 
 ## Testing without a boat
 

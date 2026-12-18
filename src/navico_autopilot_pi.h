@@ -186,6 +186,9 @@ public:
   /** When the current way to the pilot was chosen or came up (Now() time). */
   double LinkSince() const { return m_link_since; }
   void PanelClosed();
+  /** Link to a new GitHub issue with version, system, connection and the
+   *  plugin's last log lines, without addresses, tokens or user names. */
+  std::string ProblemReportUrl() const;
 
 private:
   void OnN2k(int pgn, ObservedEvt& ev);

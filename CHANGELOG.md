@@ -7,6 +7,15 @@ All notable changes to the Navico Autopilot plugin. The format follows
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-18
+
+### Added
+- "Report a problem" in the plugin settings opens a new GitHub issue in the
+  browser with the plugin and OpenCPN version, the system, the kind of
+  connection and the plugin's last log lines. Addresses, tokens and user
+  names are left out; read it before you submit it. Nothing is sent until
+  you do.
+
 ### Changed
 - Boat speed shows the speed through the water by default. A choice made
   earlier in the settings stays.
@@ -154,7 +163,8 @@ First test build: controls a Navico autopilot computer (B&G, Simrad) over an
 NMEA 2000 connection in OpenCPN. Requires OpenCPN 5.14 or later. Superseded
 by 0.1.1, which fixes a crash on quit.
 
-[Unreleased]: https://github.com/xanderburchartz/navico_autopilot_pi/compare/v0.1.4-alpha...HEAD
+[Unreleased]: https://github.com/xanderburchartz/navico_autopilot_pi/compare/v0.1.5-beta...HEAD
+[0.1.5]: https://github.com/xanderburchartz/navico_autopilot_pi/releases/tag/v0.1.5-beta
 [0.1.4]: https://github.com/xanderburchartz/navico_autopilot_pi/releases/tag/v0.1.4-alpha
 [0.1.3]: https://github.com/xanderburchartz/navico_autopilot_pi/releases/tag/v0.1.3-alpha
 [0.1.2]: https://github.com/xanderburchartz/navico_autopilot_pi/releases/tag/v0.1.2-alpha

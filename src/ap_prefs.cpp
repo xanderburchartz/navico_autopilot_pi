@@ -5,6 +5,8 @@
 
 #include "ap_prefs.h"
 
+#include <wx/clipbrd.h>
+
 #include "navico_autopilot_pi.h"
 
 namespace {
@@ -134,7 +136,23 @@ ApPrefs::ApPrefs(wxWindow* parent, NavicoAutopilotPi* plugin)
   }, m_refresh.GetId());
   m_refresh.StartOnce(1200);
 
-  top->Add(CreateButtonSizer(wxOK | wxCANCEL), 0, wxEXPAND | wxALL, 10);
+  auto* buttons = new wxBoxSizer(wxHORIZONTAL);
+  auto* report = new wxButton(this, wxID_ANY, _("Report a problem"));
+  report->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) {
+    wxString url = wxString::FromUTF8(m_plugin->ProblemReportUrl().c_str());
+    if (wxLaunchDefaultBrowser(url)) return;
+    // No browser could be started: the link goes to the clipboard, to paste
+    // in a browser.
+    if (wxTheClipboard->Open()) {
+      wxTheClipboard->SetData(new wxTextDataObject(url));
+      wxTheClipboard->Close();
+      wxMessageBox(_("Link copied to clipboard"), _("Report a problem"), wxOK, this);
+    }
+  });
+  buttons->Add(report, 0, wxALIGN_CENTRE_VERTICAL);
+  buttons->AddStretchSpacer();
+  buttons->Add(CreateButtonSizer(wxOK | wxCANCEL), 0, wxALIGN_CENTRE_VERTICAL);
+  top->Add(buttons, 0, wxEXPAND | wxALL, 10);
   Bind(wxEVT_BUTTON, &ApPrefs::OnOk, this, wxID_OK);
   show_udp();  // hidden unless the chosen connection is UDP
   SetSizerAndFit(top);

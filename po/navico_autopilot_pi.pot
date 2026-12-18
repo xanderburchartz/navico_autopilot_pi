@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: navico_autopilot_pi 0.1.4\n"
+"Project-Id-Version: navico_autopilot_pi 0.1.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:09+0100\n"
+"POT-Creation-Date: 2026-12-18 20:03+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,118 +17,118 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/navico_autopilot_pi.cpp:107 src/navico_autopilot_pi.cpp:856
-#: src/ap_prefs.cpp:90
+#: src/navico_autopilot_pi.cpp:108 src/navico_autopilot_pi.cpp:858
+#: src/ap_prefs.cpp:93
 msgid "Autopilot"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:108
+#: src/navico_autopilot_pi.cpp:109
 msgid "Navico autopilot"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:382 src/ap_panel.cpp:1423
+#: src/navico_autopilot_pi.cpp:383 src/ap_panel.cpp:1429
 msgid "No connection"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:387 src/ap_panel.cpp:1160 src/ap_panel.cpp:1433
+#: src/navico_autopilot_pi.cpp:388 src/ap_panel.cpp:1160 src/ap_panel.cpp:1439
 msgid "No autopilot"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:394
+#: src/navico_autopilot_pi.cpp:395
 msgid "Not in Wind"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:404
+#: src/navico_autopilot_pi.cpp:405
 msgid "Confirm on pilot"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:405 src/navico_autopilot_pi.cpp:579
+#: src/navico_autopilot_pi.cpp:406 src/navico_autopilot_pi.cpp:580
 msgid "Not via Signal K"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:419 src/navico_autopilot_pi.cpp:449
+#: src/navico_autopilot_pi.cpp:420 src/navico_autopilot_pi.cpp:450
 #: src/ap_panel.cpp:1076
 msgid "Send error"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:498
+#: src/navico_autopilot_pi.cpp:499
 msgid "NFU not available"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:500 src/navico_autopilot_pi.cpp:1152
+#: src/navico_autopilot_pi.cpp:501 src/navico_autopilot_pi.cpp:1154
 msgid "No access"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:530
+#: src/navico_autopilot_pi.cpp:531
 msgid "NFU failed"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:815
+#: src/navico_autopilot_pi.cpp:817
 #, c-format
 msgid "Route %s ended"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:818
+#: src/navico_autopilot_pi.cpp:820
 #, c-format
 msgid "%s reached"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:819
+#: src/navico_autopilot_pi.cpp:821
 #, c-format
 msgid "%s reached, next %s"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:927
+#: src/navico_autopilot_pi.cpp:929
 #, c-format
 msgid "Autopilot: %s"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:1067
+#: src/navico_autopilot_pi.cpp:1069
 msgid "No token (needed only with security)"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:1068
+#: src/navico_autopilot_pi.cpp:1070
 msgid "Token present."
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:1080
+#: src/navico_autopilot_pi.cpp:1082
 msgid "Token needed: request access"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:1154 src/navico_autopilot_pi.cpp:1193
+#: src/navico_autopilot_pi.cpp:1156 src/navico_autopilot_pi.cpp:1195
 msgid "Server not reachable"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:1158 src/ap_panel.cpp:1152
+#: src/navico_autopilot_pi.cpp:1160 src/ap_panel.cpp:1152
 msgid "Unconfirmed"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:1160 src/navico_autopilot_pi.cpp:1195
+#: src/navico_autopilot_pi.cpp:1162 src/navico_autopilot_pi.cpp:1197
 #, c-format
 msgid "Refused (%d)"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:1168
+#: src/navico_autopilot_pi.cpp:1170
 msgid "Enter server first"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:1183
+#: src/navico_autopilot_pi.cpp:1185
 msgid "Asking the server..."
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:1191
+#: src/navico_autopilot_pi.cpp:1193
 msgid "Approve in server: Security, Access Requests"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:1218
+#: src/navico_autopilot_pi.cpp:1219
 msgid "Expired, ask again"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:1228
+#: src/navico_autopilot_pi.cpp:1229
 msgid "Access granted"
 msgstr ""
 
-#: src/navico_autopilot_pi.cpp:1232
+#: src/navico_autopilot_pi.cpp:1233
 msgid "Access denied"
 msgstr ""
 
@@ -364,7 +364,7 @@ msgstr ""
 msgid "Waiting..."
 msgstr ""
 
-#: src/ap_panel.cpp:1162 src/ap_panel.cpp:1439
+#: src/ap_panel.cpp:1162 src/ap_panel.cpp:1445
 msgid "No response"
 msgstr ""
 
@@ -393,108 +393,116 @@ msgstr ""
 msgid "TACK"
 msgstr ""
 
-#: src/ap_panel.cpp:1304
+#: src/ap_panel.cpp:1310
 msgid "ACK"
 msgstr ""
 
-#: src/ap_panel.cpp:1416
+#: src/ap_panel.cpp:1422
 msgid "Connection lost"
 msgstr ""
 
-#: src/ap_panel.cpp:1429 src/ap_panel.cpp:1431 src/ap_panel.cpp:1435
+#: src/ap_panel.cpp:1435 src/ap_panel.cpp:1437 src/ap_panel.cpp:1441
 msgid "No data"
 msgstr ""
 
-#: src/ap_panel.cpp:1437 src/ap_prefs.cpp:39
+#: src/ap_panel.cpp:1443 src/ap_prefs.cpp:41
 msgid "UDP: read only"
 msgstr ""
 
-#: src/ap_panel.cpp:1441
+#: src/ap_panel.cpp:1447
 msgid "Mode not changed"
 msgstr ""
 
-#: src/ap_panel.cpp:1452
+#: src/ap_panel.cpp:1458
 #, c-format
 msgid "Alarm: %s"
 msgstr ""
 
-#: src/ap_prefs.cpp:16
+#: src/ap_prefs.cpp:18
 msgid "Navico autopilot settings"
 msgstr ""
 
-#: src/ap_prefs.cpp:25
+#: src/ap_prefs.cpp:27
 msgid "Connection"
 msgstr ""
 
-#: src/ap_prefs.cpp:56
+#: src/ap_prefs.cpp:59
 msgid "Signal K server"
 msgstr ""
 
-#: src/ap_prefs.cpp:58
+#: src/ap_prefs.cpp:61
 msgid "address:3000"
 msgstr ""
 
-#: src/ap_prefs.cpp:60
+#: src/ap_prefs.cpp:63
 msgid "Signal K access"
 msgstr ""
 
-#: src/ap_prefs.cpp:62
+#: src/ap_prefs.cpp:65
 msgid "Request access"
 msgstr ""
 
-#: src/ap_prefs.cpp:97
+#: src/ap_prefs.cpp:100
 msgid "Address"
 msgstr ""
 
-#: src/ap_prefs.cpp:105
+#: src/ap_prefs.cpp:108
 msgid "Rudder angle from"
 msgstr ""
 
-#: src/ap_prefs.cpp:115
+#: src/ap_prefs.cpp:118
 msgid "Boat speed"
 msgstr ""
 
-#: src/ap_prefs.cpp:117
+#: src/ap_prefs.cpp:120
 msgid "SOG"
 msgstr ""
 
-#: src/ap_prefs.cpp:118
+#: src/ap_prefs.cpp:121
 msgid "STW"
 msgstr ""
 
-#: src/ap_prefs.cpp:158
+#: src/ap_prefs.cpp:140 src/ap_prefs.cpp:149
+msgid "Report a problem"
+msgstr ""
+
+#: src/ap_prefs.cpp:149
+msgid "Link copied to clipboard"
+msgstr ""
+
+#: src/ap_prefs.cpp:177
 #, c-format
 msgid "%s, address %d"
 msgstr ""
 
-#: src/ap_prefs.cpp:163
+#: src/ap_prefs.cpp:182
 #, c-format
 msgid "%s, unique number %u"
 msgstr ""
 
-#: src/ap_prefs.cpp:166
+#: src/ap_prefs.cpp:185
 msgid "Unknown device"
 msgstr ""
 
-#: src/ap_prefs.cpp:167
+#: src/ap_prefs.cpp:186
 #, c-format
 msgid "%s, address %d: %.1f deg"
 msgstr ""
 
-#: src/ap_prefs.cpp:180 src/ap_prefs.cpp:224
+#: src/ap_prefs.cpp:199 src/ap_prefs.cpp:243
 msgid "Automatic"
 msgstr ""
 
-#: src/ap_prefs.cpp:183 src/ap_prefs.cpp:227
+#: src/ap_prefs.cpp:202 src/ap_prefs.cpp:246
 #, c-format
 msgid "%s (automatic)"
 msgstr ""
 
-#: src/ap_prefs.cpp:192
+#: src/ap_prefs.cpp:211
 msgid "Fixed address"
 msgstr ""
 
-#: src/ap_prefs.cpp:239
+#: src/ap_prefs.cpp:258
 msgid "Chosen sensor (not seen)"
 msgstr ""
 

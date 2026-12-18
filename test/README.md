@@ -13,12 +13,16 @@ c++ -std=c++17 -Wall -Isrc test/test_wrap0183.cpp src/wrap0183.cpp src/simnet.cp
 build/test_wrap0183
 c++ -std=c++17 -Wall -Isrc test/test_sk_bridge.cpp src/sk_bridge.cpp src/simnet.cpp src/pilot_state.cpp src/pilot_settings.cpp -o build/test_sk_bridge
 build/test_sk_bridge
+c++ -std=c++17 -Wall -Isrc test/test_issue_report.cpp src/issue_report.cpp -o build/test_issue_report
+build/test_issue_report
 ```
 
 `test_wrap0183.cpp` checks the $PCDIN and $MXPGN sentences (checksums, the
 MiniPlex example frames, fast packets split and put back together).
 `test_sk_bridge.cpp` feeds what a Signal K server reports through the same
-`PilotState` as the bus messages.
+`PilotState` as the bus messages. `test_issue_report.cpp` checks the
+"Report a problem" link: which log lines go in, what is left out
+(addresses, host names, tokens, user folders) and the length limit.
 
 ## Against a simulated gateway
 

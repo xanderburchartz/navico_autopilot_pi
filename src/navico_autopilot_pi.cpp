@@ -38,6 +38,7 @@
 #include "config.h"
 #include "translate.h"  // after config.h: PKG_SUMMARY uses _()
 #include "pilot_settings.h"
+#include "issue_report.h"
 
 namespace {
 
@@ -799,7 +800,8 @@ void NavicoAutopilotPi::SetPositionFixEx(PlugIn_Position_Fix_Ex& pfix) {
 void NavicoAutopilotPi::SetPluginMessage(wxString& message_id, wxString& message_body) {
   if (route_info::Apply(m_ocpn_route, message_id.ToStdString(),
                         std::string(message_body.utf8_str()), Now()))
-    wxLogMessage("navico_autopilot_pi: %s %s", message_id, message_body);
+    // Only the message id: the body has route and waypoint names.
+    wxLogMessage("navico_autopilot_pi: %s", message_id);
 }
 
 wxString NavicoAutopilotPi::DestinationName() const {
@@ -1158,8 +1160,8 @@ void NavicoAutopilotPi::SkPut(const sk_bridge::Put& put, simnet::Command c) {
                     m_last_message = _("Unconfirmed");
                   else
                     m_last_message = wxString::Format(_("Refused (%d)"), r.status);
-                  wxLogMessage("navico_autopilot_pi: Signal K answered %d to PUT %s: %s", r.status,
-                               put.path.c_str(), r.body.substr(0, 200).c_str());
+                  wxLogMessage("navico_autopilot_pi: Signal K answered %d to PUT %s", r.status,
+                               put.path.c_str());
                 });
 }
 
@@ -1194,8 +1196,7 @@ void NavicoAutopilotPi::RequestSignalKAccess() {
                   } else {
                     m_sk_access = wxString::Format(_("Refused (%d)"), r.status);
                   }
-                  wxLogMessage("navico_autopilot_pi: Signal K access request: %d %s", r.status,
-                               r.body.substr(0, 200).c_str());
+                  wxLogMessage("navico_autopilot_pi: Signal K access request: %d", r.status);
                 });
 }
 
@@ -1233,4 +1234,59 @@ void NavicoAutopilotPi::PollAccessRequest() {
       wxLogMessage("navico_autopilot_pi: Signal K access denied");
     }
   });
+}
+
+std::string NavicoAutopilotPi::ProblemReportUrl() const {
+  // opencpn.log is next to the private data, on macOS in ~/Library/Logs
+  // (BasePlatform::InitializeLogFile).
+  wxFileName log_name(*GetpPrivateApplicationDataLocation(), "");
+#ifdef __WXOSX__
+  log_name.RemoveLastDir();
+  log_name.RemoveLastDir();
+  log_name.AppendDir("Logs");
+#endif
+  log_name.SetFullName("opencpn.log");
+  std::string log;
+  wxFile file;
+  if (log_name.FileExists() && file.Open(log_name.GetFullPath())) {
+    // The end is enough: the log can be megabytes.
+    const wxFileOffset keep = 256 * 1024;
+    if (file.Length() > keep) file.Seek(file.Length() - keep);
+    std::vector<char> buf(static_cast<size_t>(std::min<wxFileOffset>(file.Length(), keep)));
+    auto n = file.Read(buf.data(), buf.size());
+    if (n > 0) log.assign(buf.data(), static_cast<size_t>(n));
+  }
+  std::vector<std::string> secrets = {
+      std::string(wxGetHomeDir().utf8_str()), std::string(wxGetUserId().utf8_str()),
+      std::string(wxGetUserName().utf8_str()), std::string(wxGetHostName().utf8_str()),
+      std::string(wxGetFullHostName().utf8_str()), m_sk_host, m_sk_token, m_sk_client_id};
+  // The address part of the chosen connection ("TCP:host:port", a device).
+  auto driver = Driver();
+  if (driver) {
+    secrets.push_back(driver->label);
+    secrets.push_back(driver->key);
+  }
+
+  issue_report::Facts facts;
+  facts.plugin_version = wxString::Format("%d.%d.%d", PLUGIN_VERSION_MAJOR,
+                                          PLUGIN_VERSION_MINOR, PLUGIN_VERSION_PATCH)
+                             .ToStdString();
+  if (std::string(PKG_PRERELEASE).size())
+    facts.plugin_version += std::string("-") + PKG_PRERELEASE;
+  facts.opencpn_version = issue_report::OpencpnVersion(log);
+  // Empty when the start line is not in the part read: the body says "?".
+  facts.system = issue_report::Redact(std::string(wxGetOsDescription().utf8_str()), secrets);
+  if (UsingSignalK()) {
+    facts.connection = "Signal K";
+  } else if (!driver) {
+    facts.connection = ChosenMissing() ? "chosen connection missing" : "none";
+  } else {
+    switch (driver->link) {
+      case N2kDriver::Link::kN2k: facts.connection = driver->udp ? "NMEA 2000 (UDP)" : "NMEA 2000"; break;
+      case N2kDriver::Link::kPcdin: facts.connection = "NMEA 0183 ($PCDIN)"; break;
+      case N2kDriver::Link::kMxpgn: facts.connection = "NMEA 0183 ($MXPGN)"; break;
+      case N2kDriver::Link::kSignalK: facts.connection = "Signal K"; break;
+    }
+  }
+  return issue_report::IssueUrl(facts, issue_report::PluginLines(log, 30, secrets));
 }

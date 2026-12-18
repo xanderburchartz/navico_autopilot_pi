@@ -33,8 +33,8 @@ set(OCPN_RELEASE_REPO
 # -------  Plugin setup --------
 #
 set(PKG_NAME navico_autopilot_pi)
-set(PKG_VERSION 0.1.4) # Major.Minor.Patch
-set(PKG_PRERELEASE "alpha")  # Empty, or a tag like 'beta'
+set(PKG_VERSION 0.1.5) # Major.Minor.Patch
+set(PKG_PRERELEASE "beta")  # Empty, or a tag like 'beta'
 
 set(DISPLAY_NAME "Navico Autopilot")    # Dialogs, installer artifacts, ...
 set(PLUGIN_API_NAME NavicoAutopilot) # As of GetCommonName() in plugin API
@@ -79,6 +79,8 @@ set(SRC
     src/alarm_notices.h
     src/route_info.h
     src/route_info.cpp
+    src/issue_report.h
+    src/issue_report.cpp
 )
 
 # A dir in opencpn-libs/. api-20 (OpenCPN 5.12) for notifications; the
@@ -121,6 +123,11 @@ macro(late_init)
     target_include_directories(test_sk_bridge PRIVATE ${CMAKE_SOURCE_DIR}/src)
     target_compile_features(test_sk_bridge PRIVATE cxx_std_17)
     add_test(NAME sk_bridge COMMAND test_sk_bridge)
+    add_executable(test_issue_report EXCLUDE_FROM_ALL
+      test/test_issue_report.cpp src/issue_report.cpp)
+    target_include_directories(test_issue_report PRIVATE ${CMAKE_SOURCE_DIR}/src)
+    target_compile_features(test_issue_report PRIVATE cxx_std_17)
+    add_test(NAME issue_report COMMAND test_issue_report)
   endif ()
 endmacro ()
 

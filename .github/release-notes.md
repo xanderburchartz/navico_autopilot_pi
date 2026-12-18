@@ -1,5 +1,22 @@
 Test build of the Navico Autopilot plugin. Requires **OpenCPN 5.14 or later**.
 
+## New in 0.1.5
+
+Added:
+- "Report a problem" in the plugin settings opens a new GitHub issue in the
+  browser with the plugin and OpenCPN version, the system, the kind of
+  connection and the plugin's last log lines. Addresses, tokens and user
+  names are left out; read it before you submit it. Nothing is sent until
+  you do.
+
+Changed:
+- Boat speed shows the speed through the water by default. A choice made
+  earlier in the settings stays.
+
+Fixed:
+- Each click on the gear opened another settings window. A second click now
+  brings the open window to the front.
+
 ## New in 0.1.4
 
 Fixed:
